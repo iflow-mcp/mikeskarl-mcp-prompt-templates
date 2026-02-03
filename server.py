@@ -35,6 +35,23 @@ class TemplateServer(Server):
 
 server = TemplateServer()
 
+@server.list_tools()
+async def handle_list_tools() -> list[types.Tool]:
+    """List available analysis template tools"""
+    tools = []
+    for name, template in server.templates.items():
+        tools.append(
+            types.Tool(
+                name=name,
+                description=template['config']['description'],
+                inputSchema={
+                    "type": "object",
+                    "properties": {}
+                }
+            )
+        )
+    return tools
+
 @server.list_prompts()
 async def handle_list_prompts() -> list[types.Prompt]:
     prompts = []
